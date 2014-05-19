@@ -56,13 +56,12 @@ In Jenkins, Sonar is added as Post-build Action. However, due to restriction at 
 
 ![Jenkins Settings](Jenkins Settings.png)
 
-After changes, goals and options will have like below. 2nd & 3rd indicates additional thing we added in normal maven goals and options. Green background is for arguments we took from Sonar post-build configuration.
+After changes, goals and options will have like below. Here 2nd & 3rd lines are additional thing we added in normal maven goals and options. 4th & 5th lines are for arguments we took from Sonar post-build configuration.
 
           mvn clean install -Poracle -Dmaven.test.skip=true 
           sonar:sonar  -Dsonar.forceAnalysis=true -Dsonar.jdbc.url=<sonar 2 jdbc url> -Dsonar.jdbc.driver= <sonar 2 jdbc driver>
          -Dsonar.jdbc.username=<sonar 2 jdbc username> -Dsonar.jdbc.password=<sonar 2 jdbc password> -Dsonar.host.url=<sonar 2 jdbc host url>
-         -Dsonar.profile=<xyz Profile>
-         -Dsonar.branch=<xyz Branch> -DMAVEN_OPTS="-Xms512M -Xmx1024M" 
+         -Dsonar.profile=<xyz Profile> -Dsonar.branch=<xyz Branch> -DMAVEN_OPTS="-Xms512M -Xmx1024M" 
          -Dsonar.exclusions= "<some exclusions>" 
 
 

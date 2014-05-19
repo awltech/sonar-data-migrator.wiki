@@ -9,8 +9,8 @@ To use this tool, follow below steps.
 
 Usage
 
-* run the bat/sh script passing users as argument for migration of users
-* run the bat/sh script passing data as first argument and project key as per "Key" value in sonar report as second argument. If key is not passed, it will work for all projects in db.
+* run the bat/sh script passing _**users**_ as argument for migration of users
+* run the bat/sh script passing _**data**_ as first argument and __project key as per "Key" value in sonar_ report as second argument. If key is not passed, it will work for all projects in db.
 
 Note that script is idempotent meaning that running it multiple times doesn't create any issue as data already migrated won't migrate again. This script will migrate below things
 

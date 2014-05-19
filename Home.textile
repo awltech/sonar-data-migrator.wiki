@@ -1,5 +1,8 @@
 Welcome to the sonar-data-migrator wiki! Here you will find every details about the sonar data migration tool and some concept about sonar data. Please follow below links
 
+"Quick User Guide":User-Guide
+"Understanding Sonar Data":Understanding-Sonar-Data
+"Using sonar data migrator (detailed example)":Using-Sonar-Data-Migrator 
 
 
 

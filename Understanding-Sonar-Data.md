@@ -65,3 +65,58 @@ After changes, goals and options will have like below. Here 2nd & 3rd lines are 
          -Dsonar.exclusions= "<some exclusions>" 
 
 
+![Pre step - before chnages](Pre step - before.png)
+
+![Pre step - after chnages](Pre step - after.png)
+
+Now when you run this job, it will first execute normal maven build task and then run sonar analysis on old sonar server. After that with the same code it will again run sonar analysis on new sonar server as part of post-build action. This way we will be able to run sonar analysis on 2 different sonar server with same code as code checkout will happen just once in beginning of job.  You don't need to worry if JUnit statistics are different due to 2 times sonar execution as correct statistic can be generated later again on new sonar instance (alternatively pass argument -Dsonar.dynamicAnalysis=reuseReports).
+
+## Verify data
+
+Once we have sonar analysis report available on both the places, make sure that its same. Mainly comparing lines of code and total issues should be enough. Note that for old sonar report total issues would be issues you see on dashboard + false positive you see under reviews tab.
+
+![Result before](Result before.png)
+
+![Result after](Result after.png)
+
+If you find that lines of code and total number of issues are same then it means now you already have correct report available on new sonar server and you are ready for data migration.
+
+Note that while you start with data migration, new analysis should not start on any sonar server which may potentially create differences between 2 reports.
+
+# Using Sonar Data Migration tool
+
+## Basic Configuration
+
+When you extract Data migrator tool zip file, you will see below structure. 
+
+![Zip Layout](Layout.png)
+
+The sonar data migrator tool need first setup of source and target sonar database and need some temp table created on target database for tracking migrated data.
+
+### Database configuration
+
+* sourceDriver: JDBC Driver class for source sonar database e.g. for oracle oracle.jdbc.driver.OracleDriver
+for postgres org.postgresql.Driver 
+* sourceConnectionString: JDBC connection string for source sonar database. e.g. for oracle jdbc:oracle:thin:@localhost:1521/xe for postgres jdbc:postgresql://localhost:5432/sonar_new
+* sourceUserName: DB username for source sonar database
+* sourcePassword: DB password for source sonar database
+* targetDriver: JDBC Driver class for target sonar database
+* targetConnectionString: JDBC connection string for target sonar database
+* targetUserName: DB username for target sonar database
+* targetPassword: DB password for target sonar database
+
+### Target database initialization
+
+In order to track migrated data and allow resume functionality, some tables needed to be available on target sonar database. Execute init.sql file on target database to create those tables. You can drop them and recreate again on every new report migration or you may continue with same tables for all migration. However, you should not drop them till all data for any sonar report is migrated.
+
+### Script update
+
+There are readymade scripts for windows and linux environment available to execute tool. You might need to configure full path for java executable in case it is not defined in PATH environment variable.
+
+**Windows**
+
+       java -classpath .;sonar-data-migrator-1.0.0.jar net.atos.tes.sonar.SonarMigrationUtil %1 %2
+
+**Linux**
+
+      java -classpath .:sonar-data-migrator-1.0.0.jar net.atos.tes.sonar.SonarMigrationUtil $1 $2

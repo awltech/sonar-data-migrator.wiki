@@ -1,5 +1,3 @@
-# Using Sonar Data Migration tool
-
 ## Basic Configuration
 
 When you extract Data migrator tool zip file, you will see below structure. 

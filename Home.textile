@@ -4,7 +4,8 @@ This guide focuses on the steps and basic usage of a Sonar data migrator tool. W
 
 Read on to find every details about the sonar data migration tool and some concept about sonar data. 
 
-* "Quick User Guide":User-Guide
+* "Quick User Guide":Quick-User-Guide
+* "Prerequisite":Prerequisite
 * "Understanding Sonar Data":Understanding-Sonar-Data
 * "Using sonar data migrator (detailed example)":Using-Sonar-Data-Migrator 
 

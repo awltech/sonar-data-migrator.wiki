@@ -115,8 +115,41 @@ There are readymade scripts for windows and linux environment available to execu
 
 **Windows**
 
-       java -classpath .;sonar-data-migrator-1.0.0.jar net.atos.tes.sonar.SonarMigrationUtil %1 %2
+       java -classpath .;sonar-data-migrator-1.0.0.jar com.worldline.awltech.sonar.SonarMigrationUtil %1 %2
 
 **Linux**
 
-      java -classpath .:sonar-data-migrator-1.0.0.jar net.atos.tes.sonar.SonarMigrationUtil $1 $2
+      java -classpath .:sonar-data-migrator-1.0.0.jar com.worldline.awltech.sonar.SonarMigrationUtil $1 $2
+
+## Running tool
+
+Once setup is done, run the tool by calling script. If you run without passing any argument, it will show you usage message.
+
+        Usage: java -classpath .;sonar-db-migration-<version>.jar com.worldline.awltech.sonar.SonarMigrationUtil <migration Type either users/data> <project key> 
+        OR
+        Usage: ./script.sh <migration Type either users/data> <project key>
+
+There are basically 2 arguments
+
+1.	Run the bat/sh script passing users as argument for migration of users. This is required only one time as it will migrate all users from old sonar server to new sonar server. 
+2.	Run the bat/sh script passing data as first argument and project key as per "Key" value in sonar report as second argument. If key is not passed, it will work for all projects in db (after confirmation).
+
+![Sonar Project Info](Sonar Project Info.png)
+
+e.g. 
+
+        [www@myserver /home/user]$ ./script.sh users
+
+and
+
+        [www@myserver /home/user]$ ./script.sh data com.worldline.awltech:myBranch
+
+Note that script is idempotent meaning that running it multiple times doesn't create any issue as data already migrated won't migrate again. 
+
+All logs are by default generated under logs folder. It can be configured under log4j.xml file provided in zip.
+
+### Verify Report
+
+Once sonar data migration tools run successfully, new sonar server data will be updated. However, the sonar dashboard will still refer old data, even after refresh. This is because, the statistic shown on dashboard is calculated only during analysis and it's not dynamic data. In order to get updated data, you need to run sonar analysis again on new sonar server. It is ok if by this time code is changed. On running fresh analysis, sonar will consider all false positives we have marked during data migration and you can see updated dashboard.
+
+**Now you have new sonar server ready for your project and can continue analysis on it.**

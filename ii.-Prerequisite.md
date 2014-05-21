@@ -3,6 +3,10 @@
 > **Sonar Version**
 >
 > This tool works for both for version 3.6+ (tested on 3.7.2) (where violations & reviews become issues [3.6 upgrade note](http://docs.codehaus.org/display/SONAR/Release+3.6+Upgrade+Notes)) and earlier version (tested on 3.4.1). For version earlier then 3.6, exception handling is not done and resume functionality not available in case of issue.
+>
+> **Target Database**
+> 
+> This tool is developed & tested for target sonar DB as postgresql but ideally it with correct JDBC driver, it can work with any database. However, due to different way of handling id generator by different driver, some code change might require to work with other target DB e.g oracle. There is no dependency on source sonar DB and it can be any as long as you make its driver available in classpath.
 
 We learn in earlier section, static data which is displayed on sonar dashboard can be generated any points of time with same code. So target of the tool is not to migrate issues (violations) itself. This tool targets to migrate manual data (issue history) associated with issue (violations). In order to migrate data for any sonar issue, we need to have same issue raised at both sonar instance with same rule and on same line.
 

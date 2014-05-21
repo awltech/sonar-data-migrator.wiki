@@ -1,12 +1,13 @@
 Welcome to the sonar-data-migrator wiki! 
 
-This guide focuses on the steps and basic usage of a Sonar data migrator tool. With this, one will able to migrate sonar data from one sonar server to another sonar server. This type of migration is sometimes required when user wants to use another sonar server which is already having many other reports and it is not possible to point old sonar database with new sonar server.
+This wiki focuses on basic usage of a Sonar data migrator tool. With this tool, one will able to migrate sonar data from one sonar server to another sonar server. This type of migration is sometimes required when user wants to use another sonar server which is already having many other reports and it is not possible to point old sonar database with new sonar server.
 
-Read on to find every details about the sonar data migration tool and some concept about sonar data. 
+If you are just excited to to directly jump in and trying it out, check this "Quick User Guide":Quick-User-Guide else read on to find every details about the sonar data migration tool and some concept about sonar data before using it. 
 
 * "Understanding Sonar Data":Understanding-Sonar-Data
 * "Prerequisite for using tool":Prerequisite
 * "Using sonar data migrator (detailed example)":Using-Sonar-Data-Migrator 
+
 
 
 

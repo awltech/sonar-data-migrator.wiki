@@ -2,7 +2,7 @@
 
 > **Sonar Version**
 >
-> This tool works for both for version 3.6+ (tested on 3.7.2) (where violations & reviews become issues [3.6 upgrade note](http://docs.codehaus.org/display/SONAR/Release+3.6+Upgrade+Notes)) and earlier version (tested on 3.4.1). For version earlier then 3.6, exception handling is not done and resume functionality not available in case of issue.
+> This tool works for both for version 3.6+ (tested on 3.7.2) (where violations & reviews become issues [3.6 upgrade note](http://docs.codehaus.org/display/SONAR/Release+3.6+Upgrade+Notes)) and earlier version (tested on 3.4.1). For version earlier than 3.6, exception handling is not done and resume functionality not available in case of issue.
 >
 > **Target Database**
 > 

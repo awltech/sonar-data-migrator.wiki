@@ -10,9 +10,9 @@ Some Use cases
 
 If you are just excited to to directly jump in and trying it out, check this "Quick User Guide":Quick-User-Guide else read on to find every details about the sonar data migration tool and some concept about sonar data before using it. 
 
-* "Understanding Sonar Data":Understanding-Sonar-Data
-* "Prerequisite for using tool":Prerequisite
-* "Using sonar data migrator (detailed example)":Using-Sonar-Data-Migrator 
+* "Understanding Sonar Data":i.-Understanding-Sonar-Data
+* "Prerequisite for using tool":ii.-Prerequisite
+* "Using sonar data migrator (detailed example)":iii.-Using-Sonar-Data-Migrator 
 
 
 
